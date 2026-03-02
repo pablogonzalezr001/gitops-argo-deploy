@@ -12,7 +12,7 @@ spec:
   project: default
   source:
     repoURL: 'https://github.com/pablogonzalezr001/gitops-argo-deploy.git'
-    targetRevision: main
+    targetRevision: master
     path: .
   destination:
     server: 'https://kubernetes.default.svc'
