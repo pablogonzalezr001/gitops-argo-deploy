@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: antigravity-services
+  namespace: argocd
+  annotations:
+    argocd-image-updater.argoproj.io/image-list: api-gw=docker.io/pablogonzalezr001/api-gateway, ms-one=docker.io/pablogonzalezr001/microservice-one
+    argocd-image-updater.argoproj.io/write-back-method: argocd
+    argocd-image-updater.argoproj.io/api-gw.update-strategy: latest
+    argocd-image-updater.argoproj.io/ms-one.update-strategy: latest
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/pablogonzalezr001/gitops-argo-deploy.git'
+    targetRevision: main
+    path: .
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
